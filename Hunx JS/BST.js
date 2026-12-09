@@ -141,6 +141,68 @@ class BST {
         traverse(this.root)
         return result;
     }
+
+    bfs() {
+        const queue = [this.root] //stores need to visit values. BFS always starts with root node
+        const result = [] //stores already visited values
+        // we should handle an empty tree.
+        // Otherwise, [this.root] would contain null,
+        // and accessing current.value would cause an error.
+        if (!this.root) return result;
+        //Every time we process a node, we remove it from the queue and add its children.
+        // Once the queue is empty, we've visited every node.
+        // push()	Adds an item to the end of an array
+        // shift()	Removes and returns the first item
+        while(queue.length > 0) {
+            const current = queue.shift()  //we removed first item and made it current
+            result.push(current.value) //push currents value in result:node
+            //only add children if they exist.
+            if(current.left){queue.push(current.left);}
+            if(current.right){queue.push(current.right);}
+        }
+        return result;
+    }
+
+    //to find the minimum value, we keep moving left until there is no left child
+    min(){
+        let current = this.root
+
+        if(!this.root) return null;
+        while(current.left){
+            current = current.left
+        }
+        return current.value
+    }
+    //same for max but do right child
+    max(){
+        let current = this.root
+
+        if(!this.root) return null;
+        while(current.right){
+            current = current.right
+        }
+        return current.value
+    }
+    //counting nodes
+    count(){
+
+        function countingFn(node){
+            if (node === null) return 0;
+
+            return 1+countingFn(node.left) + countingFn(node.right);
+        }
+        return countingFn(this.root)
+    }
+
+    //Height of a BST
+    height(){
+        function level(node){
+            if (node === null) return -1;
+
+            return 1+ Math.max(level(node.left), level(node.right));
+        }
+        return level(this.root);
+    }
 }
 
 const tree = new BST();
@@ -180,7 +242,7 @@ console.log(tree2.inorder());
 console.log(tree.preorder());
 console.log(tree.postorder());
 
-//for balanced tree
+// for balanced tree
 const testTree = new BST();
 
 [8, 4, 12, 2, 6, 10, 14].forEach(value => {
@@ -190,3 +252,45 @@ const testTree = new BST();
 console.log(testTree.inorder());
 console.log(testTree.preorder());
 console.log(testTree.postorder());
+
+
+
+//BFS uses a Queue.
+//
+// A queue follows FIFO:
+//
+// First In, First Out.
+
+
+// We put the root node into the queue first because BFS starts at the top of the tree.
+
+
+console.log("Executing BFS")
+const testBFSTree = new BST();
+
+[8, 4, 12, 2, 6, 10, 14].forEach(value => {
+    testBFSTree.insert(value);
+});
+
+console.log(testBFSTree.bfs());
+
+// - DFS uses recursion to explore branches.
+// - BFS uses a queue to visit nodes level by level.
+
+
+const secondTree = new BST();
+
+[15, 10, 20, 8, 12, 17, 25, 6].forEach(value => {
+    secondTree.insert(value);
+});
+
+console.log("Tests-------------------------------");
+console.log("Minimum:", secondTree.min());
+console.log("Maximum:", secondTree.max());
+console.log("Count:", secondTree.count());
+console.log("Height:", secondTree.height());
+
+console.log("Inorder:", secondTree.inorder());
+console.log("Preorder:", secondTree.preorder());
+console.log("Postorder:", secondTree.postorder());
+console.log("BFS:", secondTree.bfs());
